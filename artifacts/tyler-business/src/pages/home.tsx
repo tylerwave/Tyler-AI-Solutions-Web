@@ -144,7 +144,7 @@ export default function Home() {
           <img 
             src={logoSrc} 
             alt="Tyler Business Solutions" 
-            className="h-30 md:h-40 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.5)] mb-6 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-75"
+            className="h-28 md:h-36 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.5)] mb-6 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-75"
           />
 
           <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-foreground max-w-5xl leading-[1.05] mb-6 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150">
