@@ -44,10 +44,21 @@ export function Header() {
       }`}
     >
       <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="font-display font-bold text-xl tracking-tighter flex items-center gap-2 group">
+        <a 
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            if (location !== "/") {
+              window.location.href = "/";
+            } else {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+          className="font-display font-bold text-xl tracking-tighter flex items-center gap-2 group cursor-pointer"
+        >
           <img src={logoSrc} alt="Tyler Business Solutions" className="h-20 w-auto object-contain drop-shadow-[0_0_12px_rgba(0,240,255,0.6)]" />
           <span className="hidden sm:inline-block">Tyler Business Solutions</span>
-        </Link>
+        </a>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
