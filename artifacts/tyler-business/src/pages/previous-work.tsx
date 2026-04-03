@@ -105,6 +105,8 @@ export default function PreviousWork() {
                 <div className="mt-8 pt-6 border-t border-border/50">
                   <a 
                     href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center text-sm font-semibold text-foreground hover:text-primary transition-colors group/link"
                   >
                     View Project Details
