@@ -43,7 +43,7 @@ export function Header() {
           : "bg-transparent py-4"
       }`}
     >
-      <div className="container mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="container mx-auto px-6 h-32 flex items-center justify-between">
         <a 
           href="/"
           onClick={(e) => {
