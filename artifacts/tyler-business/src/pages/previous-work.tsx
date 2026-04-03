@@ -1,5 +1,6 @@
 import { ExternalLink, ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import tbslLogo from "@/assets/portfolio-tbsl-logo.png";
 
 const portfolioItems = [
   {
@@ -17,10 +18,10 @@ const portfolioItems = [
     link: "https://sermon-builder.replit.app"
   },
   {
-    title: "Culina Restaurant Group",
-    description: "A bespoke marketing website for a luxury restaurant group featuring high-performance video backgrounds, seamless reservations integration, and custom typography.",
-    category: "Website",
-    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop",
+    title: "Tyler Business Solutions & Logistics LLC",
+    description: "Complete brand identity design including a premium 3D logomark with metallic finishes, dynamic arrow motif, and full typography guidelines for a business solutions company.",
+    category: "Logo & Branding",
+    image: tbslLogo,
     link: "#"
   },
   {
