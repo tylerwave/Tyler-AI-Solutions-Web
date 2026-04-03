@@ -31,7 +31,7 @@ export function Header() {
   const navLinks = [
     { label: "Services", id: "services" },
     { label: "About", id: "about" },
-    { label: "Work", path: "/previous-work" },
+    { label: "My Work", path: "/previous-work" },
     { label: "Contact", id: "contact" },
   ];
 
