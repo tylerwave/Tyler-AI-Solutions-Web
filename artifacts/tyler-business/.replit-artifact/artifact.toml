@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Tyler Business Solutions and Logistics"
+version = "1.0.0"
+id = "artifacts/tyler-business"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25735
+
+[services.development]
+run = "pnpm --filter @workspace/tyler-business run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tyler-business", "run", "build" ]
+publicDir = "artifacts/tyler-business/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25735"
+BASE_PATH = "/"

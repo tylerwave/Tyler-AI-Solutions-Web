@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "XocPXFqDAyGExZcAaXjT6"
+uri = "file://artifacts/tyler-business/src/assets/hero-bg.png"
+type = "image"
+title = "Hero background operations center"
+
+[[generated]]
+id = "K526UZilkEzhjqfUfCTkk"
+uri = "file://artifacts/tyler-business/src/assets/logistics.png"
+type = "image"
+title = "Warehouse and logistics facility"
+
+[[generated]]
+id = "5tvIB_h4hO7SJcgoXjFXR"
+uri = "file://artifacts/tyler-business/src/assets/executive.png"
+type = "image"
+title = "Professional executive portrait"
