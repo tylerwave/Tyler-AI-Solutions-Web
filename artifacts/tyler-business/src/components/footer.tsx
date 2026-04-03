@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="font-display font-bold text-2xl tracking-tighter flex items-center gap-3 mb-6">
-              <img src={logoSrc} alt="Tyler Business Solutions" className="h-12 w-auto object-contain" />
+              <img src={logoSrc} alt="Tyler Business Solutions" className="h-12 w-auto object-contain drop-shadow-[0_0_12px_rgba(0,240,255,0.6)]" />
               Tyler Business Solutions
             </Link>
             <p className="text-muted-foreground max-w-sm mb-6 leading-relaxed">
