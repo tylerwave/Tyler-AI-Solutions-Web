@@ -19,6 +19,7 @@ import serviceLogos from "@/assets/service-logos.png";
 import serviceFlyers from "@/assets/service-flyers.png";
 import serviceBrochures from "@/assets/service-brochures.png";
 import aboutAnthony from "@/assets/about-anthony.png";
+import logoSrc from "@assets/tyler_logo_3d.png";
 
 const quoteSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -140,6 +141,12 @@ export default function Home() {
             Digital Creation Studio
           </div>
           
+          <img 
+            src={logoSrc} 
+            alt="Tyler Business Solutions" 
+            className="h-24 md:h-32 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.5)] mb-6 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-75"
+          />
+
           <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-foreground max-w-5xl leading-[1.05] mb-6 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150">
             We Build Digital <br/>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Experiences That Matter.</span>
