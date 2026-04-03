@@ -1,370 +1,545 @@
-import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { ArrowRight, BarChart3, CheckCircle2, ChevronRight, Globe2, LineChart, Shield, Target, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, Code2, Smartphone, Monitor, Palette, FileText, BookOpen, User, CheckCircle2, Mail, Phone, MapPin, Send } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
 
-// Optional: Images we'll generate and import
-// If they aren't ready or fail, we have fallbacks.
+// Image imports
 import heroBg from "@/assets/hero-bg.png";
-import logisticsImg from "@/assets/logistics.png";
-import executiveImg from "@/assets/executive.png";
+import serviceWebsites from "@/assets/service-websites.png";
+import serviceWebApps from "@/assets/service-web-apps.png";
+import serviceMobileApps from "@/assets/service-mobile-apps.png";
+import serviceLogos from "@/assets/service-logos.png";
+import serviceFlyers from "@/assets/service-flyers.png";
+import serviceBrochures from "@/assets/service-brochures.png";
+import aboutAnthony from "@/assets/about-anthony.png";
+
+const quoteSchema = z.object({
+  name: z.string().min(2, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  phone: z.string().min(10, "Valid phone number required"),
+  service: z.string().min(1, "Please select a service"),
+  description: z.string().min(10, "Please provide more details about your project"),
+});
+
+const contactSchema = z.object({
+  name: z.string().min(2, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  subject: z.string().min(2, "Subject is required"),
+  message: z.string().min(10, "Message is required"),
+});
 
 export default function Home() {
-  const [scrolled, setScrolled] = useState(false);
+  const { toast } = useToast();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const quoteForm = useForm<z.infer<typeof quoteSchema>>({
+    resolver: zodResolver(quoteSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      service: "",
+      description: "",
+    },
+  });
+
+  const contactForm = useForm<z.infer<typeof contactSchema>>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+    },
+  });
+
+  const onQuoteSubmit = (values: z.infer<typeof quoteSchema>) => {
+    console.log(values);
+    toast({
+      title: "Quote Request Sent",
+      description: "We will get back to you shortly with a custom quote.",
+    });
+    quoteForm.reset();
+  };
+
+  const onContactSubmit = (values: z.infer<typeof contactSchema>) => {
+    const mailtoLink = `mailto:tbssystems001@gmail.com?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(
+      `Name: ${values.name}\nEmail: ${values.email}\n\nMessage:\n${values.message}`
+    )}`;
+    window.location.href = mailtoLink;
+    toast({
+      title: "Opening email client",
+      description: "Drafting your message to tbssystems001@gmail.com",
+    });
+    contactForm.reset();
+  };
+
+  const services = [
+    {
+      title: "Websites",
+      description: "Custom, high-performance websites that capture your brand and convert visitors into customers.",
+      icon: <Monitor className="w-6 h-6" />,
+      image: serviceWebsites,
+    },
+    {
+      title: "Web Apps",
+      description: "Powerful, scalable web applications built with modern frameworks to solve complex business problems.",
+      icon: <Code2 className="w-6 h-6" />,
+      image: serviceWebApps,
+    },
+    {
+      title: "Mobile Apps",
+      description: "Native and cross-platform mobile experiences that users love to engage with.",
+      icon: <Smartphone className="w-6 h-6" />,
+      image: serviceMobileApps,
+    },
+    {
+      title: "Logos",
+      description: "Distinctive, memorable brand identities that stand out in crowded markets.",
+      icon: <Palette className="w-6 h-6" />,
+      image: serviceLogos,
+    },
+    {
+      title: "Flyers",
+      description: "Eye-catching promotional materials designed for impact and clarity.",
+      icon: <FileText className="w-6 h-6" />,
+      image: serviceFlyers,
+    },
+    {
+      title: "Brochures",
+      description: "Comprehensive, beautifully laid out brochures that tell your complete story.",
+      icon: <BookOpen className="w-6 h-6" />,
+      image: serviceBrochures,
+    },
+  ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
-      {/* Navigation */}
-      <header
-        className={`fixed top-0 w-full z-50 transition-all duration-300 border-b ${
-          scrolled
-            ? "bg-background/95 backdrop-blur-md border-border py-4"
-            : "bg-transparent border-transparent py-6"
-        }`}
-      >
-        <div className="container mx-auto px-6 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
-              <span className="font-heading font-bold text-primary-foreground text-xl">T</span>
-            </div>
-            <span className={`font-heading font-semibold text-lg tracking-tight ${scrolled ? "text-foreground" : "text-white"}`}>
-              Tyler Solutions
-            </span>
-          </div>
-          <nav className="hidden md:flex items-center gap-8">
-            {["Expertise", "Services", "Impact", "Leadership"].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
-                  scrolled ? "text-muted-foreground" : "text-white/80 hover:text-white"
-                }`}
-              >
-                {item}
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center">
-            <Button variant={scrolled ? "default" : "secondary"} className="rounded-none font-semibold px-6">
-              Partner With Us
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      {/* 1. Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+    <div className="flex flex-col w-full">
+      {/* Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-background">
         <div className="absolute inset-0 z-0">
-          <img
-            src={heroBg}
-            alt="Operations Center"
-            className="w-full h-full object-cover object-center"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1586528116311-ad8ed7450900?q=80&w=2070&auto=format&fit=crop";
-            }}
+          <img 
+            src={heroBg} 
+            alt="Dark creative studio workspace" 
+            className="w-full h-full object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-secondary/80 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background"></div>
+          {/* Subtle noise texture */}
+          <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }}></div>
+        </div>
+
+        <div className="container relative z-10 mx-auto px-6 flex flex-col items-center text-center mt-20">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Digital Creation Studio
+          </div>
+          
+          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-foreground max-w-5xl leading-[1.1] mb-8 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150">
+            We Build Digital <br/>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Experiences That Matter.</span>
+          </h1>
+          
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-12 leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
+            Tyler Business Solutions is a premium digital agency crafting exceptional websites, applications, and brand identities for forward-thinking businesses.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row items-center gap-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500">
+            <a 
+              href="#booking"
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_30px_rgba(0,240,255,0.6)] transform hover:-translate-y-1 flex items-center justify-center gap-2"
+              data-testid="hero-booking-btn"
+            >
+              Start a Project <ArrowRight className="w-5 h-5" />
+            </a>
+            <Link 
+              href="/previous-work"
+              className="w-full sm:w-auto px-8 py-4 rounded-full border border-border bg-card/50 backdrop-blur-sm text-foreground font-semibold text-lg hover:bg-muted transition-all flex items-center justify-center"
+              data-testid="hero-work-btn"
+            >
+              View Our Work
+            </Link>
+          </div>
         </div>
         
+        {/* Scroll indicator */}
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground animate-bounce">
+          <span className="text-sm font-medium tracking-widest uppercase">SCROLL</span>
+          <div className="w-[1px] h-12 bg-gradient-to-b from-muted-foreground to-transparent"></div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-24 md:py-32 bg-background relative border-t border-border/50">
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-8 duration-1000">
-            <Badge variant="outline" className="mb-6 border-primary/50 text-primary-foreground bg-primary/20 backdrop-blur-sm px-4 py-1.5 rounded-none font-medium tracking-wide">
-              STRATEGY meets EXECUTION
-            </Badge>
-            <h1 className="text-5xl md:text-7xl font-heading font-bold text-white leading-[1.1] mb-6">
-              Engineered precision. <br />
-              <span className="text-primary">Human execution.</span>
-            </h1>
-            <p className="text-xl text-white/80 leading-relaxed mb-10 max-w-2xl font-light">
-              We help mid-market companies streamline operations, optimize complex supply chains, and scale efficiently. The strategic rigor of a top-tier consultancy, grounded by the roll-up-your-sleeves reality of a logistics operator.
-            </p>
-            <div className="flex flex-wrap items-center gap-4">
-              <Button size="lg" className="rounded-none h-14 px-8 text-base font-semibold">
-                Transform Your Operations
-              </Button>
-              <Button size="lg" variant="outline" className="rounded-none h-14 px-8 text-base font-semibold bg-transparent text-white border-white/30 hover:bg-white/10 hover:text-white">
-                View Our Methodology
-              </Button>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
+                Our <span className="text-primary">Services</span>
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                From strategy to execution, we deliver comprehensive digital solutions that elevate your brand and drive results.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((service, index) => (
+              <div 
+                key={index}
+                className="group rounded-2xl bg-card border border-border overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col"
+                data-testid={`service-card-${index}`}
+              >
+                <div className="relative h-48 overflow-hidden">
+                  <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                  <img 
+                    src={service.image} 
+                    alt={service.title} 
+                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute top-4 left-4 z-20 bg-background/80 backdrop-blur-md p-2 rounded-lg text-primary border border-border/50">
+                    {service.icon}
+                  </div>
+                </div>
+                <div className="p-8 flex flex-col flex-grow">
+                  <h3 className="font-heading text-2xl font-bold text-foreground mb-4 group-hover:text-primary transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed flex-grow">
+                    {service.description}
+                  </p>
+                  <div className="mt-8 flex items-center text-sm font-semibold text-primary group-hover:gap-2 transition-all">
+                    Learn more <ArrowRight className="w-4 h-4 ml-1" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-24 md:py-32 bg-card relative border-y border-border/50 overflow-hidden">
+        <div className="absolute -left-40 top-20 w-96 h-96 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="absolute right-0 bottom-0 w-96 h-96 bg-secondary/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="order-2 lg:order-1 relative">
+              <div className="relative rounded-2xl overflow-hidden border border-border aspect-square max-w-md mx-auto lg:mx-0">
+                <img 
+                  src={aboutAnthony} 
+                  alt="Anthony R. Tyler" 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <div className="bg-background/80 backdrop-blur-md border border-border/50 rounded-xl p-4 inline-block">
+                    <h4 className="font-heading font-bold text-foreground text-lg">Anthony R. Tyler</h4>
+                    <p className="text-primary text-sm font-medium">Founder & Creative Director</p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Decorative elements */}
+              <div className="absolute -top-6 -left-6 w-24 h-24 border-t-2 border-l-2 border-primary/50 rounded-tl-3xl pointer-events-none"></div>
+              <div className="absolute -bottom-6 -right-6 w-24 h-24 border-b-2 border-r-2 border-secondary/50 rounded-br-3xl pointer-events-none"></div>
+            </div>
+
+            <div className="order-1 lg:order-2">
+              <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
+                The Vision Behind <br/>
+                <span className="text-primary">The Craft</span>
+              </h2>
+              
+              <div className="space-y-6 text-lg text-muted-foreground leading-relaxed mb-8">
+                <p>
+                  Based in Elgin, SC, Tyler Business Solutions was founded by Anthony R. Tyler with a singular focus: to build digital experiences that refuse to be ignored.
+                </p>
+                <p>
+                  We believe that a brand's digital presence is its most powerful asset. It's not just about looking good; it's about strategic design that communicates value, builds trust, and drives meaningful engagement.
+                </p>
+                <p>
+                  Whether we're developing a complex web application, crafting a memorable logo, or designing an intuitive mobile interface, our approach combines technical excellence with uncompromising aesthetic standards.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6 pt-6 border-t border-border/50">
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
+                  <div>
+                    <h5 className="font-bold text-foreground">Premium Quality</h5>
+                    <p className="text-sm text-muted-foreground">Uncompromising standards in every pixel and line of code.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
+                  <div>
+                    <h5 className="font-bold text-foreground">Strategic Design</h5>
+                    <p className="text-sm text-muted-foreground">Form always follows function and business objectives.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Logo Bar / Trust */}
-      <section className="py-12 border-b bg-muted/30">
-        <div className="container mx-auto px-6">
-          <p className="text-center text-sm font-semibold tracking-widest text-muted-foreground uppercase mb-8">
-            Trusted by operations directors at growing companies
-          </p>
-          <div className="flex flex-wrap justify-center gap-12 md:gap-24 opacity-60 grayscale">
-            {["Acme Corp", "Nexus Logistics", "Vanguard", "Pinnacle Ops", "Meridian"].map((company) => (
-              <div key={company} className="text-xl md:text-2xl font-heading font-bold text-secondary">
-                {company}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. The Tyler Difference */}
-      <section id="expertise" className="py-32">
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mb-20">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">
-              Not just a vendor. <br />A strategic operating partner.
+      {/* Booking Section */}
+      <section id="booking" className="py-24 md:py-32 bg-background relative border-b border-border/50">
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-3xl mx-auto text-center mb-16">
+            <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
+              Ready to <span className="text-primary">Build?</span>
             </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              Most consultancies leave you with a slide deck. Most logistics providers just move boxes. We do both—architecting the strategy and remaining in the trenches until it's executed perfectly.
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Tell us about your project. We'll review your requirements and get back to you with a comprehensive quote and strategy.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Target,
-                title: "Strategic Rigor",
-                desc: "Data-driven operational modeling that identifies bottlenecks before they impact your bottom line. We analyze, we don't guess."
-              },
-              {
-                icon: Shield,
-                title: "Flawless Execution",
-                desc: "We own the implementation. Our logistics roots mean we understand warehouse floors, carrier networks, and the reality of physical scale."
-              },
-              {
-                icon: Users,
-                title: "Human Warmth",
-                desc: "Change management requires trust. We build genuine partnerships with your team, ensuring new processes are adopted, not just dictated."
-              }
-            ].map((feature, i) => (
-              <div key={i} className="p-8 border bg-card hover:border-primary/50 transition-colors group">
-                <div className="w-14 h-14 bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <feature.icon className="w-7 h-7 text-primary group-hover:text-primary-foreground" />
+          <div className="max-w-2xl mx-auto bg-card border border-border rounded-2xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-primary"></div>
+            
+            <Form {...quoteForm}>
+              <form onSubmit={quoteForm.handleSubmit(onQuoteSubmit)} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={quoteForm.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Full Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="John Doe" {...field} className="bg-background border-border/50 focus:border-primary" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={quoteForm.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email Address</FormLabel>
+                        <FormControl>
+                          <Input placeholder="john@example.com" type="email" {...field} className="bg-background border-border/50 focus:border-primary" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
-                <h3 className="text-2xl font-heading font-semibold mb-4">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{feature.desc}</p>
-              </div>
-            ))}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={quoteForm.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Phone Number</FormLabel>
+                        <FormControl>
+                          <Input placeholder="(555) 123-4567" {...field} className="bg-background border-border/50 focus:border-primary" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={quoteForm.control}
+                    name="service"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Service Required</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="bg-background border-border/50 focus:border-primary">
+                              <SelectValue placeholder="Select a service" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="website">Website Design & Dev</SelectItem>
+                            <SelectItem value="webapp">Web Application</SelectItem>
+                            <SelectItem value="mobileapp">Mobile Application</SelectItem>
+                            <SelectItem value="logo">Logo & Branding</SelectItem>
+                            <SelectItem value="flyer">Flyer Design</SelectItem>
+                            <SelectItem value="brochure">Brochure Design</SelectItem>
+                            <SelectItem value="multiple">Multiple Services</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={quoteForm.control}
+                  name="description"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Project Details</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="Tell us about your goals, timeline, and any specific requirements..." 
+                          className="min-h-[120px] bg-background border-border/50 focus:border-primary resize-none"
+                          {...field} 
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <Button 
+                  type="submit" 
+                  className="w-full py-6 text-lg font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all"
+                  data-testid="submit-quote-btn"
+                >
+                  Request a Quote
+                </Button>
+              </form>
+            </Form>
           </div>
         </div>
       </section>
 
-      {/* 4. Services with Image */}
-      <section id="services" className="py-32 bg-secondary text-secondary-foreground">
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+      {/* Contact Section */}
+      <section id="contact" className="py-24 md:py-32 bg-card relative">
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
-              <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6 text-white">
-                Comprehensive operational scaling.
+              <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
+                Get in <span className="text-primary">Touch</span>
               </h2>
-              <p className="text-xl text-white/70 mb-12 font-light">
-                Our capabilities span the entire operational lifecycle, ensuring your infrastructure can support your growth trajectory without fracturing.
+              <p className="text-lg text-muted-foreground leading-relaxed mb-12 max-w-lg">
+                Have a general inquiry or want to say hello? Drop us a line. We typically respond within 24 hours.
               </p>
 
               <div className="space-y-8">
-                {[
-                  {
-                    title: "Supply Chain Optimization",
-                    desc: "End-to-end network design, carrier negotiation, and inventory placement strategies."
-                  },
-                  {
-                    title: "Facility & Logistics Design",
-                    desc: "Warehouse layout, automation integration, and fulfillment workflow engineering."
-                  },
-                  {
-                    title: "Operational Turnarounds",
-                    desc: "Rapid intervention for distressed operations, restoring service levels and margin."
-                  }
-                ].map((service, i) => (
-                  <div key={i} className="flex gap-4">
-                    <div className="mt-1">
-                      <CheckCircle2 className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h4 className="text-xl font-heading font-semibold text-white mb-2">{service.title}</h4>
-                      <p className="text-white/60 leading-relaxed">{service.desc}</p>
-                    </div>
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
+                    <Mail className="w-5 h-5 text-primary" />
                   </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="absolute inset-0 bg-primary translate-x-4 translate-y-4"></div>
-              <img
-                src={logisticsImg}
-                alt="Modern Warehouse"
-                className="relative z-10 w-full h-[600px] object-cover"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1935&auto=format&fit=crop";
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Impact / Stats */}
-      <section id="impact" className="py-32 border-b">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-heading font-bold mb-16">The impact of precision.</h2>
-          <div className="grid md:grid-cols-4 gap-8">
-            {[
-              { val: "32%", label: "Average Margin Improvement" },
-              { val: "2.4x", label: "Throughput Increase" },
-              { val: "99.9%", label: "Fulfillment Accuracy" },
-              { val: "14+", label: "Months to ROI" }
-            ].map((stat, i) => (
-              <div key={i} className="p-8">
-                <div className="text-5xl md:text-6xl font-heading font-bold text-primary mb-4">{stat.val}</div>
-                <div className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Methodology */}
-      <section className="py-32 bg-muted/30">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">How we operate.</h2>
-            <p className="text-xl text-muted-foreground">A proven, systematic approach to untangling operational complexity.</p>
-          </div>
-
-          <div className="grid md:grid-cols-4 gap-4">
-            {[
-              { step: "01", title: "Diagnostic", desc: "Deep-dive analysis of current state, bottlenecks, and systemic failures." },
-              { step: "02", title: "Architecture", desc: "Designing the future-state operating model and transition roadmap." },
-              { step: "03", title: "Implementation", desc: "Boots-on-the-ground execution. We drive the change alongside your team." },
-              { step: "04", title: "Optimization", desc: "Continuous refinement and handover of sustainable processes." }
-            ].map((phase, i) => (
-              <Card key={i} className="border-none shadow-none bg-transparent">
-                <CardContent className="p-6">
-                  <div className="text-5xl font-heading font-bold text-primary/20 mb-6">{phase.step}</div>
-                  <h4 className="text-2xl font-heading font-semibold mb-3">{phase.title}</h4>
-                  <p className="text-muted-foreground leading-relaxed">{phase.desc}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Leadership */}
-      <section id="leadership" className="py-32">
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1 relative">
-              <img
-                src={executiveImg}
-                alt="Leadership"
-                className="w-full max-w-md mx-auto aspect-[3/4] object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop";
-                }}
-              />
-            </div>
-            <div className="order-1 lg:order-2">
-              <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">
-                Built by operators, for operators.
-              </h2>
-              <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                Tyler Solutions was founded on a simple premise: strategy without execution is just theory. We bring decades of hard-won experience managing complex logistics networks and scaling mid-market enterprises.
-              </p>
-              <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
-                We understand the pressure of the supply chain because we've lived it. When you partner with us, you're getting veterans who know how to navigate crises and architect sustainable growth.
-              </p>
-              <div className="pt-8 border-t border-border">
-                <p className="font-heading font-bold text-xl mb-1">Marcus Tyler</p>
-                <p className="text-primary font-semibold">Managing Partner</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. CTA */}
-      <section className="py-32 bg-primary text-primary-foreground relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-white/5 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4"></div>
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-5xl md:text-7xl font-heading font-bold mb-8 text-white">
-              Ready to build an operation that scales?
-            </h2>
-            <p className="text-2xl text-white/80 mb-12 font-light">
-              Stop letting operational friction cap your growth. Let's engineer a solution.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" variant="secondary" className="rounded-none h-16 px-10 text-lg font-bold w-full sm:w-auto">
-                Schedule a Consultation
-              </Button>
-              <Button size="lg" variant="outline" className="rounded-none h-16 px-10 text-lg font-bold bg-transparent text-white border-white hover:bg-white/10 hover:text-white w-full sm:w-auto">
-                Read Our Case Studies
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Footer */}
-      <footer className="bg-secondary text-secondary-foreground py-16 border-t border-white/10">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
-                  <span className="font-heading font-bold text-white text-xl">T</span>
+                  <div>
+                    <h5 className="font-bold text-foreground text-lg">Email</h5>
+                    <a href="mailto:tbssystems001@gmail.com" className="text-muted-foreground hover:text-primary transition-colors text-lg">
+                      tbssystems001@gmail.com
+                    </a>
+                  </div>
                 </div>
-                <span className="font-heading font-semibold text-xl text-white">
-                  Tyler Solutions
-                </span>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
+                    <Phone className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-foreground text-lg">Phone</h5>
+                    <a href="tel:803-795-8942" className="text-muted-foreground hover:text-primary transition-colors text-lg">
+                      803-795-8942
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
+                    <MapPin className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-foreground text-lg">Location</h5>
+                    <p className="text-muted-foreground text-lg">
+                      Elgin, SC
+                    </p>
+                  </div>
+                </div>
               </div>
-              <p className="text-white/60 max-w-sm leading-relaxed">
-                Engineered precision. Human execution. The premier operations and logistics partner for growing mid-market companies.
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="font-heading font-bold text-white mb-6">Expertise</h4>
-              <ul className="space-y-4">
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors">Supply Chain Design</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors">Logistics Optimization</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors">Operational Turnarounds</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors">Facility Engineering</a></li>
-              </ul>
             </div>
 
-            <div>
-              <h4 className="font-heading font-bold text-white mb-6">Company</h4>
-              <ul className="space-y-4">
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors">About Us</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors">Methodology</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors">Case Studies</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors">Contact</a></li>
-              </ul>
-            </div>
-          </div>
-          
-          <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/40">
-            <p>© {new Date().getFullYear()} Tyler Business Solutions and Logistics. All rights reserved.</p>
-            <div className="flex items-center gap-6">
-              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <div className="bg-background border border-border rounded-2xl p-8 shadow-lg">
+              <h3 className="font-heading text-2xl font-bold text-foreground mb-8">Send a Message</h3>
+              
+              <Form {...contactForm}>
+                <form onSubmit={contactForm.handleSubmit(onContactSubmit)} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <FormField
+                      control={contactForm.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Name</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Your name" {...field} className="bg-card border-border/50" />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={contactForm.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Your email" type="email" {...field} className="bg-card border-border/50" />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <FormField
+                    control={contactForm.control}
+                    name="subject"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Subject</FormLabel>
+                        <FormControl>
+                          <Input placeholder="What is this regarding?" {...field} className="bg-card border-border/50" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={contactForm.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Message</FormLabel>
+                        <FormControl>
+                          <Textarea 
+                            placeholder="Your message..." 
+                            className="min-h-[150px] bg-card border-border/50 resize-none"
+                            {...field} 
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <Button 
+                    type="submit" 
+                    className="w-full font-bold flex items-center justify-center gap-2 group"
+                    data-testid="submit-contact-btn"
+                  >
+                    Send Message
+                    <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </form>
+              </Form>
             </div>
           </div>
         </div>
-      </footer>
+      </section>
     </div>
   );
 }

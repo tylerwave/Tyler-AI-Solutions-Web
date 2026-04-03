@@ -5,7 +5,7 @@ outputs = []
 id = "XocPXFqDAyGExZcAaXjT6"
 uri = "file://artifacts/tyler-business/src/assets/hero-bg.png"
 type = "image"
-title = "Hero background operations center"
+title = "Dark creative studio workspace"
 
 [[generated]]
 id = "K526UZilkEzhjqfUfCTkk"
@@ -18,3 +18,45 @@ id = "5tvIB_h4hO7SJcgoXjFXR"
 uri = "file://artifacts/tyler-business/src/assets/executive.png"
 type = "image"
 title = "Professional executive portrait"
+
+[[generated]]
+id = "UBO3JQNL1f7XoG5K2rP_h"
+uri = "file://artifacts/tyler-business/src/assets/service-websites.png"
+type = "image"
+title = "Website wireframe abstract"
+
+[[generated]]
+id = "5Sk5J3s1r1LFte2OhU0Zw"
+uri = "file://artifacts/tyler-business/src/assets/service-web-apps.png"
+type = "image"
+title = "Web app dashboard abstract"
+
+[[generated]]
+id = "co8aqiLF-s3OvMZp_wntg"
+uri = "file://artifacts/tyler-business/src/assets/service-mobile-apps.png"
+type = "image"
+title = "Mobile app on smartphone"
+
+[[generated]]
+id = "rb6MWjKqwXVjEUC3tlCAf"
+uri = "file://artifacts/tyler-business/src/assets/service-logos.png"
+type = "image"
+title = "Abstract glowing logo shapes"
+
+[[generated]]
+id = "4vw5ZnTXxs6bi54orXeCG"
+uri = "file://artifacts/tyler-business/src/assets/service-flyers.png"
+type = "image"
+title = "Digital flyer in space"
+
+[[generated]]
+id = "AdmErdrFuw7VTlfuqV38G"
+uri = "file://artifacts/tyler-business/src/assets/service-brochures.png"
+type = "image"
+title = "Sleek open brochure mockup"
+
+[[generated]]
+id = "aWPz9t0vYkcfsmLvsZUGL"
+uri = "file://artifacts/tyler-business/src/assets/about-anthony.png"
+type = "image"
+title = "Creative director portrait silhouette"
