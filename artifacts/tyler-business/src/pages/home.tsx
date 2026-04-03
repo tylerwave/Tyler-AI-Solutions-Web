@@ -122,7 +122,7 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-background">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
         <div className="absolute inset-0 z-0">
           <img 
             src={heroBg} 
@@ -134,18 +134,18 @@ export default function Home() {
           <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }}></div>
         </div>
 
-        <div className="container relative z-10 mx-auto px-6 flex flex-col items-center text-center mt-20">
+        <div className="container relative z-10 mx-auto px-6 flex flex-col items-center text-center pt-28 pb-24">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
             Digital Creation Studio
           </div>
           
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-foreground max-w-5xl leading-[1.1] mb-8 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150">
+          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-foreground max-w-5xl leading-[1.05] mb-6 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150">
             We Build Digital <br/>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Experiences That Matter.</span>
           </h1>
           
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-12 leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-8 leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
             Tyler Business Solutions is a premium digital agency crafting exceptional websites, applications, and brand identities for forward-thinking businesses.
           </p>
           
@@ -167,10 +167,10 @@ export default function Home() {
           </div>
         </div>
         
-        {/* Scroll indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground animate-bounce">
-          <span className="text-sm font-medium tracking-widest uppercase">SCROLL</span>
-          <div className="w-[1px] h-12 bg-gradient-to-b from-muted-foreground to-transparent"></div>
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-1 text-muted-foreground/30 animate-bounce z-10">
+          <div className="w-5 h-8 rounded-full border border-muted-foreground/30 flex items-start justify-center pt-1.5">
+            <div className="w-1 h-2 rounded-full bg-muted-foreground/40"></div>
+          </div>
         </div>
       </section>
 
