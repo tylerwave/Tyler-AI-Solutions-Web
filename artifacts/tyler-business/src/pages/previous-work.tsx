@@ -10,11 +10,11 @@ const portfolioItems = [
     link: "https://yellowroseswag.com/"
   },
   {
-    title: "Nexis Smart Home App",
-    description: "A cross-platform mobile application for IoT home automation. Designed with a dark-mode first approach to reduce eye strain when used at night, with seamless device pairing flows.",
-    category: "Mobile App",
-    image: "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?q=80&w=2070&auto=format&fit=crop",
-    link: "#"
+    title: "Sermon/Lesson Builder",
+    description: "A powerful web application for creating and organizing sermons and lessons. Features an intuitive builder interface for structuring content, adding scripture references, and preparing presentations.",
+    category: "Web App",
+    image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=2070&auto=format&fit=crop",
+    link: "https://sermon-builder.replit.app"
   },
   {
     title: "Culina Restaurant Group",
