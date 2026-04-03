@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
-import logoSrc from "@assets/Tyler_Business_Solutions_logo_design_1775187294001.png";
+import logoSrc from "@assets/tyler_logo_3d.png";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
