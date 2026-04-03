@@ -3,11 +3,11 @@ import { Link } from "wouter";
 
 const portfolioItems = [
   {
-    title: "Aura Financial Dashboard",
-    description: "A comprehensive SaaS dashboard for a fintech startup. Includes real-time data visualization, predictive analytics, and a custom design system tailored for institutional investors.",
-    category: "Web App",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
-    link: "#"
+    title: "Yellow Rose Swag & Design",
+    description: "A custom e-commerce website for Yellow Rose Swag & Design, featuring a full product catalog, online ordering, and brand-forward design.",
+    category: "Website",
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2070&auto=format&fit=crop",
+    link: "https://yellowroseswag.com/"
   },
   {
     title: "Nexis Smart Home App",
