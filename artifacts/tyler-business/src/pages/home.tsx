@@ -152,7 +152,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center gap-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500">
             <a 
               href="#booking"
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_30px_rgba(0,240,255,0.6)] transform hover:-translate-y-1 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(224,178,42,0.4)] hover:shadow-[0_0_30px_rgba(224,178,42,0.6)] transform hover:-translate-y-1 flex items-center justify-center gap-2"
               data-testid="hero-booking-btn"
             >
               Start a Project <ArrowRight className="w-5 h-5" />
@@ -192,7 +192,7 @@ export default function Home() {
             {services.map((service, index) => (
               <div 
                 key={index}
-                className="group rounded-2xl bg-card border border-border overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col"
+                className="group rounded-2xl bg-card border border-border overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(224,178,42,0.1)] flex flex-col"
                 data-testid={`service-card-${index}`}
               >
                 <div className="relative h-48 overflow-hidden">
@@ -398,7 +398,7 @@ export default function Home() {
 
                 <Button 
                   type="submit" 
-                  className="w-full py-6 text-lg font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all"
+                  className="w-full py-6 text-lg font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_15px_rgba(224,178,42,0.3)] transition-all"
                   data-testid="submit-quote-btn"
                 >
                   Request a Quote

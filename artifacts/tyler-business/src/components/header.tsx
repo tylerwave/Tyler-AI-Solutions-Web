@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import logoSrc from "@assets/Tyler_Business_Solutions_logo_design_1775187294001.png";
 
 export function Header() {
   const [location] = useLocation();
@@ -44,9 +45,7 @@ export function Header() {
     >
       <div className="container mx-auto px-6 h-16 flex items-center justify-between">
         <Link href="/" className="font-display font-bold text-xl tracking-tighter flex items-center gap-2 group">
-          <div className="w-8 h-8 bg-primary rounded-sm flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
-            <span className="text-primary-foreground font-bold">T</span>
-          </div>
+          <img src={logoSrc} alt="Tyler Business Solutions" className="h-10 w-auto object-contain" />
           <span className="hidden sm:inline-block">Tyler Business Solutions</span>
         </Link>
 
@@ -73,7 +72,7 @@ export function Header() {
           ))}
           <button 
             onClick={() => scrollToSection("booking")}
-            className="bg-primary text-primary-foreground px-5 py-2 rounded-full text-sm font-semibold hover:bg-primary/90 transition-all shadow-[0_0_15px_rgba(0,240,255,0.3)] hover:shadow-[0_0_25px_rgba(0,240,255,0.5)] transform hover:-translate-y-0.5"
+            className="bg-primary text-primary-foreground px-5 py-2 rounded-full text-sm font-semibold hover:bg-primary/90 transition-all shadow-[0_0_15px_rgba(224,178,42,0.3)] hover:shadow-[0_0_25px_rgba(224,178,42,0.5)] transform hover:-translate-y-0.5"
             data-testid="header-booking-btn"
           >
             Get a Quote

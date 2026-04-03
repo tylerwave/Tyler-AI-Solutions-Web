@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import logoSrc from "@assets/Tyler_Business_Solutions_logo_design_1775187294001.png";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -10,9 +11,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="font-display font-bold text-2xl tracking-tighter flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-primary rounded-sm flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xl">T</span>
-              </div>
+              <img src={logoSrc} alt="Tyler Business Solutions" className="h-12 w-auto object-contain" />
               Tyler Business Solutions
             </Link>
             <p className="text-muted-foreground max-w-sm mb-6 leading-relaxed">

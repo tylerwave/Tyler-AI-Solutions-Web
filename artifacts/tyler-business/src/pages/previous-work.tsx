@@ -73,7 +73,7 @@ export default function PreviousWork() {
           {portfolioItems.map((item, index) => (
             <div 
               key={index}
-              className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col"
+              className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(224,178,42,0.1)] flex flex-col"
               data-testid={`portfolio-item-${index}`}
             >
               <div className="relative h-64 overflow-hidden">
@@ -129,7 +129,7 @@ export default function PreviousWork() {
           </p>
           <Link 
             href="/#booking"
-            className="inline-flex px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_30px_rgba(0,240,255,0.6)] transform hover:-translate-y-1 relative z-10"
+            className="inline-flex px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(224,178,42,0.4)] hover:shadow-[0_0_30px_rgba(224,178,42,0.6)] transform hover:-translate-y-1 relative z-10"
           >
             Request a Quote
           </Link>
