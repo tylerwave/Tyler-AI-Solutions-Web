@@ -22,7 +22,7 @@ const portfolioItems = [
     description: "Complete brand identity design including a premium 3D logomark with metallic finishes, dynamic arrow motif, and full typography guidelines for a business solutions company.",
     category: "Logo & Branding",
     image: tbslLogo,
-    link: "#"
+    link: "https://tyler-buisness-solutions.replit.app/"
   },
   {
     title: "Vertex Athletics Rebrand",
