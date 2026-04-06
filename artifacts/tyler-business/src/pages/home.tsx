@@ -119,6 +119,7 @@ export default function Home() {
       description: "Comprehensive, beautifully laid out brochures that tell your complete story.",
       icon: <BookOpen className="w-6 h-6" />,
       image: serviceBrochures,
+      contain: true,
     },
   ];
 
