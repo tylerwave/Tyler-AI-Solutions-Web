@@ -18,7 +18,7 @@ const portfolioItems = [
     link: "https://sermon-builder.replit.app"
   },
   {
-    title: "Tyler Business Solutions & Logistics LLC",
+    title: "Tyler Business Solutions",
     description: "Complete brand identity design including a premium 3D logomark with metallic finishes, dynamic arrow motif, and full typography guidelines for a business solutions company.",
     category: "Logo & Branding",
     image: tbslLogo,
