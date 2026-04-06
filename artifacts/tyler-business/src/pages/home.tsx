@@ -93,6 +93,7 @@ export default function Home() {
       description: "Powerful, scalable web applications built with modern frameworks to solve complex business problems.",
       icon: <Code2 className="w-6 h-6" />,
       image: serviceWebApps,
+      contain: true,
     },
     {
       title: "Mobile Apps",
@@ -111,6 +112,7 @@ export default function Home() {
       description: "Eye-catching promotional materials designed for impact and clarity.",
       icon: <FileText className="w-6 h-6" />,
       image: serviceFlyers,
+      contain: true,
     },
     {
       title: "Brochures",
@@ -202,12 +204,12 @@ export default function Home() {
                 className="group rounded-2xl bg-card border border-border overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col"
                 data-testid={`service-card-${index}`}
               >
-                <div className="relative h-48 overflow-hidden">
+                <div className={`relative h-48 overflow-hidden ${service.contain ? 'bg-background' : ''}`}>
                   <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
                   <img 
                     src={service.image} 
                     alt={service.title} 
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                    className={`w-full h-full ${service.contain ? 'object-contain p-2' : 'object-cover'} transform group-hover:scale-105 transition-transform duration-700`}
                   />
                   <div className="absolute top-4 left-4 z-20 bg-background/80 backdrop-blur-md p-2 rounded-lg text-primary border border-border/50">
                     {service.icon}
