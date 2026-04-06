@@ -19,7 +19,7 @@ const portfolioItems = [
   },
   {
     title: "Tyler Business Solutions",
-    description: "Complete brand identity design including a premium 3D logomark with metallic finishes, dynamic arrow motif, and full typography guidelines for a business solutions company.",
+    description: "Complete brand identity design including a premium 3D logomark with metallic finishes, tech-inspired motifs, and full typography guidelines for a digital services company.",
     category: "Logo & Branding",
     image: tbslLogo,
     link: "https://tyler-buisness-solutions.replit.app/"

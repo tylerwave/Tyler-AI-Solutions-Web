@@ -172,7 +172,7 @@ export default function Home() {
               className="w-full sm:w-auto px-8 py-4 rounded-full border border-border bg-card/50 backdrop-blur-sm text-foreground font-semibold text-lg hover:bg-muted transition-all flex items-center justify-center"
               data-testid="hero-work-btn"
             >
-              View Our Work
+              View My Work
             </Link>
           </div>
         </div>
@@ -223,9 +223,9 @@ export default function Home() {
                   <p className="text-muted-foreground leading-relaxed flex-grow">
                     {service.description}
                   </p>
-                  <div className="mt-8 flex items-center text-sm font-semibold text-primary group-hover:gap-2 transition-all">
+                  <a href="#booking" className="mt-8 flex items-center text-sm font-semibold text-primary group-hover:gap-2 transition-all">
                     Learn more <ArrowRight className="w-4 h-4 ml-1" />
-                  </div>
+                  </a>
                 </div>
               </div>
             ))}
