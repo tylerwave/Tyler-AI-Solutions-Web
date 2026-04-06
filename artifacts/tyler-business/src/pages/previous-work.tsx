@@ -72,9 +72,12 @@ export default function PreviousWork() {
         {/* Portfolio Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {portfolioItems.map((item, index) => (
-            <div 
+            <a 
               key={index}
-              className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col"
+              href={item.link !== "#" ? item.link : undefined}
+              target={item.link !== "#" ? "_blank" : undefined}
+              rel={item.link !== "#" ? "noopener noreferrer" : undefined}
+              className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col cursor-pointer"
               data-testid={`portfolio-item-${index}`}
             >
               <div className="relative h-64 overflow-hidden">
@@ -115,7 +118,7 @@ export default function PreviousWork() {
                   </a>
                 </div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
 
