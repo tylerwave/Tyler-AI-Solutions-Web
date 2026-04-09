@@ -1,6 +1,7 @@
 import { ExternalLink, ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import tbslLogo from "@/assets/portfolio-tbsl-logo.png";
+import photoSorter from "@/assets/portfolio-photo-sorter.png";
 
 const portfolioItems = [
   {
@@ -25,11 +26,11 @@ const portfolioItems = [
     link: "https://tyler-buisness-solutions.replit.app/"
   },
   {
-    title: "Vertex Athletics Rebrand",
-    description: "Complete visual identity overhaul for a premium athletic apparel brand. Includes primary logomark, typography guidelines, color palette, and packaging design.",
-    category: "Logo & Branding",
-    image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=2071&auto=format&fit=crop",
-    link: "#"
+    title: "Photo Sorter",
+    description: "A smart web application for organizing and sorting photo collections. Features an intuitive dashboard for managing, categorizing, and browsing images with ease.",
+    category: "Web App",
+    image: photoSorter,
+    link: "https://photo-image-sorter.replit.app/dashboard"
   },
   {
     title: "Lumina Real Estate Portfolio",
@@ -107,15 +108,10 @@ export default function PreviousWork() {
                 </p>
                 
                 <div className="mt-8 pt-6 border-t border-border/50">
-                  <a 
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center text-sm font-semibold text-foreground hover:text-primary transition-colors group/link"
-                  >
+                  <span className="inline-flex items-center text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
                     View Project Details
-                    <ArrowRight className="w-4 h-4 ml-2 transform group-hover/link:translate-x-1 transition-transform" />
-                  </a>
+                    <ArrowRight className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" />
+                  </span>
                 </div>
               </div>
             </a>
