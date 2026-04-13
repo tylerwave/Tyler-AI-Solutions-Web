@@ -2,6 +2,7 @@ import { ExternalLink, ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import tbslLogo from "@/assets/portfolio-tbsl-logo.png";
 import photoSorter from "@/assets/portfolio-photo-sorter.png";
+import leadFlow from "@/assets/portfolio-lead-flow.png";
 
 const portfolioItems = [
   {
@@ -33,11 +34,11 @@ const portfolioItems = [
     link: "https://photo-image-sorter.replit.app/dashboard"
   },
   {
-    title: "Lumina Real Estate Portfolio",
-    description: "An interactive, map-based property search experience for luxury real estate. Built with modern web technologies for instant load times and fluid page transitions.",
+    title: "Lead Flow",
+    description: "A lead management web application for tracking and nurturing sales prospects. Features a clean dashboard for organizing contacts, monitoring pipeline stages, and driving conversions.",
     category: "Web App",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop",
-    link: "#"
+    image: leadFlow,
+    link: "https://lead-flow-web.replit.app"
   },
   {
     title: "Oasis Wellness Expo",
