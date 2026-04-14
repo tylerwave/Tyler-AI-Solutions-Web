@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import logoSrc from "@assets/tyler_logo_3d.png";
+import logoSrc from "@assets/Tyler_AI_Business_Solutions_Logo_1776200978957.png";
 
 export function Header() {
   const [location] = useLocation();
