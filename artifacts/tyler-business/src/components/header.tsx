@@ -56,8 +56,8 @@ export function Header() {
           }}
           className="font-display font-bold text-xl tracking-tighter flex items-center gap-3 group cursor-pointer"
         >
-          <img src={logoSrc} alt="Tyler Business Solutions" className="h-16 w-auto object-contain drop-shadow-[0_0_12px_rgba(0,240,255,0.6)]" />
-          <span className="hidden sm:inline-block">Tyler Business Solutions</span>
+          <img src={logoSrc} alt="Tyler AI Business Solutions" className="h-16 w-auto object-contain drop-shadow-[0_0_12px_rgba(0,240,255,0.6)]" />
+          <span className="hidden sm:inline-block">Tyler AI Business Solutions</span>
         </a>
 
         {/* Desktop Nav */}

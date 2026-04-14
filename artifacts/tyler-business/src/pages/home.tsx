@@ -146,7 +146,7 @@ export default function Home() {
           
           <img 
             src={logoSrc} 
-            alt="Tyler Business Solutions" 
+            alt="Tyler AI Business Solutions" 
             className="h-28 md:h-36 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.5)] mb-6 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-75"
           />
 
@@ -156,7 +156,7 @@ export default function Home() {
           </h1>
           
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-8 leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
-            Tyler Business Solutions is a premium digital agency crafting exceptional websites, applications, and brand identities for forward-thinking businesses.
+            Tyler AI Business Solutions is a premium digital agency crafting exceptional websites, applications, and brand identities for forward-thinking businesses.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center gap-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500">
@@ -269,7 +269,7 @@ export default function Home() {
               
               <div className="space-y-6 text-lg text-muted-foreground leading-relaxed mb-8">
                 <p>
-                  Based in Elgin, SC, Tyler Business Solutions was founded by Anthony R. Tyler with a singular focus: to build digital experiences that refuse to be ignored.
+                  Based in Elgin, SC, Tyler AI Business Solutions was founded by Anthony R. Tyler with a singular focus: to build digital experiences that refuse to be ignored.
                 </p>
                 <p>
                   We believe that a brand's digital presence is its most powerful asset. It's not just about looking good; it's about strategic design that communicates value, builds trust, and drives meaningful engagement.
