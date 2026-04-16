@@ -85,41 +85,31 @@ export default function Home() {
     },
   });
 
-  const formatGCalDateTime = (date: string, time: string) => {
-    return `${date.replace(/-/g, "")}T${time.replace(/:/g, "")}00`;
-  };
+  const onCallSubmit = async (values: z.infer<typeof callSchema>) => {
+    try {
+      const res = await fetch("/api/book-call", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
 
-  const onCallSubmit = (values: z.infer<typeof callSchema>) => {
-    const subject = `Tyler AI Business Solutions - Call with ${values.name} (${values.projectType})`;
-    const body =
-      `Call appointment request:\n\n` +
-      `Name: ${values.name}\n` +
-      `Phone: ${values.phone}\n` +
-      `Email: ${values.email}\n` +
-      `Project Type: ${values.projectType}\n\n` +
-      `Preferred Date: ${values.callDate}\n` +
-      `Best Time to Call Between: ${values.callStart} - ${values.callEnd}\n\n` +
-      `Reason for Call:\n${values.reason}\n`;
+      if (!res.ok) {
+        throw new Error(`Request failed: ${res.status}`);
+      }
 
-    const mailtoLink = `mailto:tbssystems001@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    const startDT = formatGCalDateTime(values.callDate, values.callStart);
-    const endDT = formatGCalDateTime(values.callDate, values.callEnd);
-    const gcalUrl =
-      `https://calendar.google.com/calendar/render?action=TEMPLATE` +
-      `&text=${encodeURIComponent(subject)}` +
-      `&dates=${startDT}/${endDT}` +
-      `&details=${encodeURIComponent(body)}` +
-      `&add=${encodeURIComponent(values.email)}`;
-
-    window.open(gcalUrl, "_blank", "noopener,noreferrer");
-    window.location.href = mailtoLink;
-
-    toast({
-      title: "Appointment ready",
-      description: "Google Calendar opened in a new tab and your email app is drafting the request.",
-    });
-    callForm.reset();
+      toast({
+        title: "Appointment booked",
+        description: "Your appointment has been added to Anthony's calendar. You'll receive a confirmation email shortly.",
+      });
+      callForm.reset();
+    } catch (err) {
+      console.error("Booking error", err);
+      toast({
+        title: "Could not book appointment",
+        description: "Something went wrong. Please try again or email tbssystems001@gmail.com directly.",
+        variant: "destructive",
+      });
+    }
   };
 
   const onQuoteSubmit = (values: z.infer<typeof quoteSchema>) => {
@@ -644,7 +634,7 @@ export default function Home() {
                 </Button>
 
                 <p className="text-xs text-muted-foreground text-center">
-                  Submitting opens Google Calendar in a new tab to add the appointment, plus your email app with the details ready to send to tbssystems001@gmail.com.
+                  Your request will be added directly to our calendar and you'll get a Google Calendar invite at the email you provided.
                 </p>
               </form>
             </Form>
