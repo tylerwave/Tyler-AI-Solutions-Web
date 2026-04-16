@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, Code2, Smartphone, Monitor, Palette, FileText, BookOpen, User, CheckCircle2, Mail, Phone, MapPin, Send } from "lucide-react";
+import { ArrowRight, Code2, Smartphone, Monitor, Palette, FileText, BookOpen, User, CheckCircle2, Mail, Phone, MapPin, Send, CalendarClock } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -36,6 +36,17 @@ const contactSchema = z.object({
   message: z.string().min(10, "Message is required"),
 });
 
+const callSchema = z.object({
+  name: z.string().min(2, "Name is required"),
+  phone: z.string().min(10, "Valid phone number required"),
+  email: z.string().email("Invalid email address"),
+  projectType: z.string().min(1, "Please select a project type"),
+  callDate: z.string().min(1, "Please select a preferred date"),
+  callStart: z.string().min(1, "Start time is required"),
+  callEnd: z.string().min(1, "End time is required"),
+  reason: z.string().min(10, "Please describe what you'd like to discuss"),
+});
+
 export default function Home() {
   const { toast } = useToast();
 
@@ -59,6 +70,40 @@ export default function Home() {
       message: "",
     },
   });
+
+  const callForm = useForm<z.infer<typeof callSchema>>({
+    resolver: zodResolver(callSchema),
+    defaultValues: {
+      name: "",
+      phone: "",
+      email: "",
+      projectType: "",
+      callDate: "",
+      callStart: "",
+      callEnd: "",
+      reason: "",
+    },
+  });
+
+  const onCallSubmit = (values: z.infer<typeof callSchema>) => {
+    const subject = `New Appointment Request - ${values.projectType} - ${values.name}`;
+    const body =
+      `New call appointment request from the website:\n\n` +
+      `Name: ${values.name}\n` +
+      `Phone: ${values.phone}\n` +
+      `Email: ${values.email}\n` +
+      `Project Type: ${values.projectType}\n\n` +
+      `Preferred Date: ${values.callDate}\n` +
+      `Best Time to Call Between: ${values.callStart} - ${values.callEnd}\n\n` +
+      `Reason for Call:\n${values.reason}\n`;
+    const mailtoLink = `mailto:tbssystems001@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoLink;
+    toast({
+      title: "Opening email client",
+      description: "Your appointment request is ready to send to tbssystems001@gmail.com",
+    });
+    callForm.reset();
+  };
 
   const onQuoteSubmit = (values: z.infer<typeof quoteSchema>) => {
     console.log(values);
@@ -413,6 +458,177 @@ export default function Home() {
                 >
                   Request a Quote
                 </Button>
+              </form>
+            </Form>
+          </div>
+        </div>
+      </section>
+
+      {/* Schedule a Call Section */}
+      <section id="schedule-call" className="py-24 md:py-32 bg-card relative border-b border-border/50">
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-3xl mx-auto text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-semibold mb-6">
+              <CalendarClock className="w-4 h-4" />
+              Schedule a Call
+            </div>
+            <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
+              Book a <span className="text-primary">Website</span> or <span className="text-secondary">Web App</span> Consultation
+            </h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Tell us when you're free and we'll give you a call. Pick a date and the time window that works best for you.
+            </p>
+          </div>
+
+          <div className="max-w-2xl mx-auto bg-background border border-border rounded-2xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-secondary via-primary to-secondary"></div>
+
+            <Form {...callForm}>
+              <form onSubmit={callForm.handleSubmit(onCallSubmit)} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={callForm.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Jane Smith" {...field} className="bg-card border-border/50 focus:border-primary" data-testid="call-name-input" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={callForm.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Number</FormLabel>
+                        <FormControl>
+                          <Input placeholder="(555) 123-4567" type="tel" {...field} className="bg-card border-border/50 focus:border-primary" data-testid="call-phone-input" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={callForm.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email</FormLabel>
+                        <FormControl>
+                          <Input placeholder="jane@example.com" type="email" {...field} className="bg-card border-border/50 focus:border-primary" data-testid="call-email-input" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={callForm.control}
+                    name="projectType"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Project Type</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="bg-card border-border/50 focus:border-primary" data-testid="call-project-select">
+                              <SelectValue placeholder="Select one" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="Website">Website</SelectItem>
+                            <SelectItem value="Web App">Web App</SelectItem>
+                            <SelectItem value="Website + Web App">Website + Web App</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={callForm.control}
+                  name="callDate"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Preferred Date</FormLabel>
+                      <FormControl>
+                        <Input type="date" {...field} className="bg-card border-border/50 focus:border-primary" data-testid="call-date-input" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div>
+                  <label className="text-sm font-medium leading-none">Best Time to Call Between</label>
+                  <div className="grid grid-cols-2 gap-6 mt-2">
+                    <FormField
+                      control={callForm.control}
+                      name="callStart"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Input type="time" {...field} className="bg-card border-border/50 focus:border-primary" data-testid="call-start-input" />
+                          </FormControl>
+                          <p className="text-xs text-muted-foreground mt-1">From</p>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={callForm.control}
+                      name="callEnd"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Input type="time" {...field} className="bg-card border-border/50 focus:border-primary" data-testid="call-end-input" />
+                          </FormControl>
+                          <p className="text-xs text-muted-foreground mt-1">To</p>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </div>
+
+                <FormField
+                  control={callForm.control}
+                  name="reason"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Reason for Call</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="Briefly describe what you'd like to discuss..."
+                          className="min-h-[110px] bg-card border-border/50 focus:border-primary resize-none"
+                          {...field}
+                          data-testid="call-reason-input"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <Button
+                  type="submit"
+                  className="w-full py-6 text-lg font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all"
+                  data-testid="submit-call-btn"
+                >
+                  <CalendarClock className="w-5 h-5 mr-2" />
+                  Request Appointment
+                </Button>
+
+                <p className="text-xs text-muted-foreground text-center">
+                  Submitting this opens your email app with the appointment details ready to send to tbssystems001@gmail.com.
+                </p>
               </form>
             </Form>
           </div>
