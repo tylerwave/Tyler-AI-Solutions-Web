@@ -64,11 +64,6 @@ router.post("/book-call", async (req, res) => {
     );
 
     const rawText = await response.text();
-    req.log.info(
-      { status: response.status, contentType: response.headers.get("content-type"), bodyPreview: rawText.slice(0, 500) },
-      "Google Calendar proxy response",
-    );
-
     let data: Record<string, unknown> = {};
     try {
       data = JSON.parse(rawText);
@@ -78,10 +73,7 @@ router.post("/book-call", async (req, res) => {
 
     if (!response.ok) {
       req.log.error({ status: response.status, data }, "Google Calendar event creation failed");
-      return res.status(502).json({
-        error: "Calendar event creation failed",
-        details: data,
-      });
+      return res.status(502).json({ error: "Calendar event creation failed" });
     }
 
     return res.json({
