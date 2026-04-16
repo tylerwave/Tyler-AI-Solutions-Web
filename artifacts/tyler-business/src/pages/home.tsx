@@ -85,10 +85,14 @@ export default function Home() {
     },
   });
 
+  const formatGCalDateTime = (date: string, time: string) => {
+    return `${date.replace(/-/g, "")}T${time.replace(/:/g, "")}00`;
+  };
+
   const onCallSubmit = (values: z.infer<typeof callSchema>) => {
-    const subject = `New Appointment Request - ${values.projectType} - ${values.name}`;
+    const subject = `Tyler AI Business Solutions - Call with ${values.name} (${values.projectType})`;
     const body =
-      `New call appointment request from the website:\n\n` +
+      `Call appointment request:\n\n` +
       `Name: ${values.name}\n` +
       `Phone: ${values.phone}\n` +
       `Email: ${values.email}\n` +
@@ -96,11 +100,24 @@ export default function Home() {
       `Preferred Date: ${values.callDate}\n` +
       `Best Time to Call Between: ${values.callStart} - ${values.callEnd}\n\n` +
       `Reason for Call:\n${values.reason}\n`;
+
     const mailtoLink = `mailto:tbssystems001@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    const startDT = formatGCalDateTime(values.callDate, values.callStart);
+    const endDT = formatGCalDateTime(values.callDate, values.callEnd);
+    const gcalUrl =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+      `&text=${encodeURIComponent(subject)}` +
+      `&dates=${startDT}/${endDT}` +
+      `&details=${encodeURIComponent(body)}` +
+      `&add=${encodeURIComponent(values.email)}`;
+
+    window.open(gcalUrl, "_blank", "noopener,noreferrer");
     window.location.href = mailtoLink;
+
     toast({
-      title: "Opening email client",
-      description: "Your appointment request is ready to send to tbssystems001@gmail.com",
+      title: "Appointment ready",
+      description: "Google Calendar opened in a new tab and your email app is drafting the request.",
     });
     callForm.reset();
   };
@@ -627,7 +644,7 @@ export default function Home() {
                 </Button>
 
                 <p className="text-xs text-muted-foreground text-center">
-                  Submitting this opens your email app with the appointment details ready to send to tbssystems001@gmail.com.
+                  Submitting opens Google Calendar in a new tab to add the appointment, plus your email app with the details ready to send to tbssystems001@gmail.com.
                 </p>
               </form>
             </Form>
