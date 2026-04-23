@@ -48,11 +48,11 @@ const portfolioItems = [
     link: "#"
   },
   {
-    title: "APP",
-    description: "A polished cross-platform application built with a modern stack, focused on speed, reliability, and a seamless user experience across devices.",
+    title: "Voice Recorder Transcriber",
+    description: "An audio-first app that records voice notes and instantly transcribes them into clean, searchable text \u2014 perfect for capturing ideas, meetings, and interviews on the go.",
     category: "App",
     image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=2070&auto=format&fit=crop",
-    link: "#"
+    link: "https://audio-attachments.replit.app"
   },
   {
     title: "Mobile App",
