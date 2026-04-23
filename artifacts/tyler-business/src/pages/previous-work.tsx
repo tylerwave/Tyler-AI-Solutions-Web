@@ -46,6 +46,27 @@ const portfolioItems = [
     category: "Flyers & Brochures",
     image: "https://images.unsplash.com/photo-1542744094-3a31f272c490?q=80&w=2070&auto=format&fit=crop",
     link: "#"
+  },
+  {
+    title: "APP",
+    description: "A polished cross-platform application built with a modern stack, focused on speed, reliability, and a seamless user experience across devices.",
+    category: "App",
+    image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=2070&auto=format&fit=crop",
+    link: "#"
+  },
+  {
+    title: "Mobile App",
+    description: "A native-feeling mobile experience designed for everyday use, with intuitive navigation, smooth animations, and offline-friendly performance.",
+    category: "Mobile App",
+    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=2070&auto=format&fit=crop",
+    link: "#"
+  },
+  {
+    title: "Website",
+    description: "A high-performance, mobile-first website crafted for clarity, conversion, and brand impact \u2014 built with modern frameworks and SEO best practices.",
+    category: "Website",
+    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?q=80&w=2070&auto=format&fit=crop",
+    link: "#"
   }
 ];
 
