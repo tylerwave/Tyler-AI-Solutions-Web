@@ -49,7 +49,7 @@ const portfolioItems = [
   },
   {
     title: "Voice Recorder Transcriber",
-    description: "An audio-first app that records voice notes and instantly transcribes them into clean, searchable text \u2014 perfect for capturing ideas, meetings, and interviews on the go.",
+    description: "Speak freely. We'll keep it. A calm, private notebook for your voice. Record or upload, get a clean transcript in seconds, and revisit your thinking whenever you need it.",
     category: "App",
     image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=2070&auto=format&fit=crop",
     link: "https://audio-attachments.replit.app"
