@@ -11,8 +11,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="font-display font-bold text-2xl tracking-tighter flex items-center gap-3 mb-6">
-              <img src={logoSrc} alt="Tyler AI Business Solutions" className="h-12 w-auto object-contain drop-shadow-[0_0_12px_rgba(0,240,255,0.6)]" />
-              Tyler AI Business Solutions
+              <img src={logoSrc} alt="Tyler AI Solutions" className="h-12 w-auto object-contain drop-shadow-[0_0_12px_rgba(0,240,255,0.6)]" />
+              Tyler AI Solutions
             </Link>
             <p className="text-muted-foreground max-w-sm mb-6 leading-relaxed">
               A premium digital creation studio crafting exceptional websites, applications, and brand identities for forward-thinking businesses.
@@ -68,7 +68,7 @@ export function Footer() {
 
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; {currentYear} Tyler AI Business Solutions. All rights reserved.
+            &copy; {currentYear} Tyler AI Solutions. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <span className="text-sm text-muted-foreground">Designed with intent.</span>
