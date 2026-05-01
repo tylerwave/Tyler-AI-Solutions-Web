@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "Tyler Business Solutions and Logistics"
+title = "Tyler AI Solutions"
 version = "1.0.0"
 id = "artifacts/tyler-business"
 router = "path"
