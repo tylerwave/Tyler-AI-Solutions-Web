@@ -19,7 +19,7 @@ import serviceLogos from "@/assets/service-logos.png";
 import serviceFlyers from "@/assets/service-flyers.png";
 import serviceBrochures from "@/assets/service-brochures.png";
 import aboutAnthony from "@/assets/about-anthony.png";
-import logoSrc from "@assets/Tyler_AI_Business_Solutions_Logo_1776200978957.png";
+import logoSrc from "@assets/Tyler_AI_Solutions_Logo.png";
 
 const quoteSchema = z.object({
   name: z.string().min(2, "Name is required"),
