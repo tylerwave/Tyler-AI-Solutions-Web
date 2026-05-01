@@ -106,7 +106,7 @@ export default function Home() {
       console.error("Booking error", err);
       toast({
         title: "Could not book appointment",
-        description: "Something went wrong. Please try again or email tbssystems001@gmail.com directly.",
+        description: "Something went wrong. Please try again or email tyleraisolutions@gmail.com directly.",
         variant: "destructive",
       });
     }
@@ -122,13 +122,13 @@ export default function Home() {
   };
 
   const onContactSubmit = (values: z.infer<typeof contactSchema>) => {
-    const mailtoLink = `mailto:tbssystems001@gmail.com?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(
+    const mailtoLink = `mailto:tyleraisolutions@gmail.com?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(
       `Name: ${values.name}\nEmail: ${values.email}\n\nMessage:\n${values.message}`
     )}`;
     window.location.href = mailtoLink;
     toast({
       title: "Opening email client",
-      description: "Drafting your message to tbssystems001@gmail.com",
+      description: "Drafting your message to tyleraisolutions@gmail.com",
     });
     contactForm.reset();
   };
@@ -661,8 +661,8 @@ export default function Home() {
                   </div>
                   <div>
                     <h5 className="font-bold text-foreground text-lg">Email</h5>
-                    <a href="mailto:tbssystems001@gmail.com" className="text-muted-foreground hover:text-primary transition-colors text-lg">
-                      tbssystems001@gmail.com
+                    <a href="mailto:tyleraisolutions@gmail.com" className="text-muted-foreground hover:text-primary transition-colors text-lg">
+                      tyleraisolutions@gmail.com
                     </a>
                   </div>
                 </div>

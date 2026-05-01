@@ -43,7 +43,7 @@ router.post("/book-call", async (req, res) => {
     start: { dateTime: toRfc3339(callDate, callStart), timeZone: "America/New_York" },
     end: { dateTime: toRfc3339(callDate, callEnd), timeZone: "America/New_York" },
     attendees: [
-      { email: "tbssystems001@gmail.com", organizer: true, responseStatus: "accepted" },
+      { email: "tyleraisolutions@gmail.com", organizer: true, responseStatus: "accepted" },
       { email },
     ],
     reminders: {

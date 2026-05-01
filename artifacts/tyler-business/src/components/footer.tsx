@@ -47,9 +47,9 @@ export function Footer() {
             <h4 className="font-heading font-semibold text-foreground mb-6">Contact</h4>
             <ul className="space-y-4">
               <li>
-                <a href="mailto:tbssystems001@gmail.com" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-3">
+                <a href="mailto:tyleraisolutions@gmail.com" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-3">
                   <Mail className="w-4 h-4 text-primary" />
-                  tbssystems001@gmail.com
+                  tyleraisolutions@gmail.com
                 </a>
               </li>
               <li>
