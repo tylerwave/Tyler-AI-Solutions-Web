@@ -28,7 +28,7 @@ export function Header() {
     }
   };
 
-  const navLinks = [
+  const navLinks: { label: string; id?: string; path?: string }[] = [
     { label: "Services", id: "services" },
     { label: "About", id: "about" },
     { label: "My Work", path: "/previous-work" },
@@ -75,7 +75,7 @@ export function Header() {
             ) : (
               <button
                 key={link.label}
-                onClick={() => scrollToSection(link.id)}
+                onClick={() => link.id && scrollToSection(link.id)}
                 className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
               >
                 {link.label}
@@ -117,7 +117,7 @@ export function Header() {
             ) : (
               <button
                 key={link.label}
-                onClick={() => scrollToSection(link.id)}
+                onClick={() => link.id && scrollToSection(link.id)}
                 className="text-lg font-medium p-2 hover:bg-muted rounded-md text-left"
               >
                 {link.label}
