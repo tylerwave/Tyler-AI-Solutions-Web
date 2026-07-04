@@ -32,6 +32,7 @@ export function Header() {
     { label: "Services", id: "services" },
     { label: "About", id: "about" },
     { label: "My Work", path: "/previous-work" },
+    { label: "My Apps", path: "/my-apps" },
     { label: "Book a Call", id: "schedule-call" },
     { label: "Contact", id: "contact" },
   ];
