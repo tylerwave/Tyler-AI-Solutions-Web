@@ -4,7 +4,7 @@ import { Link } from "wouter";
 const apps = [
   {
     title: "Lumina",
-    description: "A live application built and maintained by Tyler AI Solutions, LLC. Launch it to explore the full experience.",
+    description: "A live application built and maintained by Tyler AI Business Solutions, LLC. Launch it to explore the full experience.",
     category: "Web App",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop",
     link: "https://lumina.tyleraisolutions.com"
@@ -29,7 +29,7 @@ export default function MyApps() {
             My <span className="text-primary">Apps</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            Live applications built by Tyler AI Solutions, LLC. Click any app to open it in a new tab.
+            Live applications built by Tyler AI Business Solutions, LLC. Click any app to open it in a new tab.
           </p>
         </div>
 

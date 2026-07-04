@@ -20,7 +20,7 @@ const portfolioItems = [
     link: "#"
   },
   {
-    title: "Tyler AI Solutions, LLC",
+    title: "Tyler AI Business Solutions, LLC",
     description: "Complete brand identity design including a premium 3D logomark with metallic finishes, tech-inspired motifs, and full typography guidelines for a digital services company.",
     category: "Logo & Branding",
     image: tbslLogo,
