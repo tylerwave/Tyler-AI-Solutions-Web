@@ -31,7 +31,7 @@ const portfolioItems = [
     description: "A smart web application for organizing and sorting photo collections. Features an intuitive dashboard for managing, categorizing, and browsing images with ease.",
     category: "Web App",
     image: photoSorter,
-    link: "https://photo-image-sorter.replit.app/dashboard"
+    link: "#"
   },
   {
     title: "Lead Flow",
@@ -52,7 +52,7 @@ const portfolioItems = [
     description: "Speak freely. We'll keep it. A calm, private notebook for your voice. Record or upload, get a clean transcript in seconds, and revisit your thinking whenever you need it.",
     category: "App",
     image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=2070&auto=format&fit=crop",
-    link: "https://audio-attachments.replit.app"
+    link: "#"
   },
   {
     title: "Mobile App",
