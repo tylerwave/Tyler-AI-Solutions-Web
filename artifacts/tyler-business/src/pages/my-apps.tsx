@@ -16,10 +16,10 @@ export default function MyApps() {
     <div className="min-h-screen bg-background pt-24 pb-32">
       <div className="container mx-auto px-6">
         {/* Header */}
-        <div className="mb-16">
+        <div className="mb-12 flex flex-col items-center text-center">
           <Link 
             href="/" 
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 group"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 group self-start"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             Back to Home
