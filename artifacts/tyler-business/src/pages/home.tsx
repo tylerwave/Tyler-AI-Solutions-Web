@@ -15,7 +15,7 @@ import heroBg from "@/assets/hero-bg.png";
 import serviceWebsites from "@assets/yws_1783302324019.png";
 import serviceWebApps from "@/assets/service-web-apps.png";
 import serviceMobileApps from "@/assets/service-mobile-apps.png";
-import serviceLogos from "@/assets/service-logos.png";
+import serviceLogos from "@assets/DocShieldAI_Logo_1783302928067.jpg";
 import serviceFlyers from "@/assets/service-flyers.png";
 import serviceBrochures from "@/assets/service-brochures.png";
 import aboutAnthony from "@/assets/about-anthony.png";
@@ -159,6 +159,7 @@ export default function Home() {
       description: "Distinctive, memorable brand identities that stand out in crowded markets.",
       icon: <Palette className="w-6 h-6" />,
       image: serviceLogos,
+      contain: true,
     },
     {
       title: "Flyers",
