@@ -13,7 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 // Image imports
 import heroBg from "@/assets/hero-bg.png";
 import serviceWebsites from "@/assets/service-websites.png";
-import serviceWebApps from "@/assets/service-web-apps.png";
+import serviceWebApps from "@assets/yws_1783302324019.png";
 import serviceMobileApps from "@/assets/service-mobile-apps.png";
 import serviceLogos from "@/assets/service-logos.png";
 import serviceFlyers from "@/assets/service-flyers.png";
