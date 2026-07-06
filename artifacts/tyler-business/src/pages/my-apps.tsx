@@ -29,7 +29,7 @@ export default function MyApps() {
             My <span className="text-primary">Apps</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            Live applications built by Tyler AI Business Solutions, LLC. Click a card to try and subscribe to apps.
+            Live applications built by Tyler AI Business Solutions, LLC. Click the card to try and subscribe to apps.
           </p>
         </div>
 
