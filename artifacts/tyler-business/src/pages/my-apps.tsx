@@ -29,19 +29,19 @@ export default function MyApps() {
             My <span className="text-primary">Apps</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            Live applications built by Tyler AI Business Solutions, LLC. Click any app to open it in a new tab.
+            Live applications built by Tyler AI Business Solutions, LLC. Click a card to try and subscribe to apps.
           </p>
         </div>
 
         {/* Apps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="flex flex-wrap justify-center gap-8">
           {apps.map((app, index) => (
             <a 
               key={index}
               href={app.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col cursor-pointer"
+              className="group w-full max-w-md bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col cursor-pointer"
               data-testid={`app-item-${index}`}
             >
               <div className="relative h-64 overflow-hidden">
