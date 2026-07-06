@@ -12,8 +12,8 @@ import { useToast } from "@/hooks/use-toast";
 
 // Image imports
 import heroBg from "@/assets/hero-bg.png";
-import serviceWebsites from "@/assets/service-websites.png";
-import serviceWebApps from "@assets/yws_1783302324019.png";
+import serviceWebsites from "@assets/yws_1783302324019.png";
+import serviceWebApps from "@/assets/service-web-apps.png";
 import serviceMobileApps from "@/assets/service-mobile-apps.png";
 import serviceLogos from "@/assets/service-logos.png";
 import serviceFlyers from "@/assets/service-flyers.png";
@@ -139,6 +139,7 @@ export default function Home() {
       description: "Custom, high-performance websites that capture your brand and convert visitors into customers.",
       icon: <Monitor className="w-6 h-6" />,
       image: serviceWebsites,
+      link: "https://yellowroseswag.com",
     },
     {
       title: "Web Apps",
@@ -275,9 +276,20 @@ export default function Home() {
                   <p className="text-muted-foreground leading-relaxed flex-grow">
                     {service.description}
                   </p>
-                  <a href="#booking" className="mt-8 flex items-center text-sm font-semibold text-primary group-hover:gap-2 transition-all">
-                    Learn more <ArrowRight className="w-4 h-4 ml-1" />
-                  </a>
+                  {service.link ? (
+                    <a
+                      href={service.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-8 flex items-center text-sm font-semibold text-primary group-hover:gap-2 transition-all"
+                    >
+                      Visit Live Site <ArrowRight className="w-4 h-4 ml-1" />
+                    </a>
+                  ) : (
+                    <a href="#booking" className="mt-8 flex items-center text-sm font-semibold text-primary group-hover:gap-2 transition-all">
+                      Learn more <ArrowRight className="w-4 h-4 ml-1" />
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
