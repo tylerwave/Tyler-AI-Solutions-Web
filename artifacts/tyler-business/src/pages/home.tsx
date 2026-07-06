@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, Code2, Smartphone, Monitor, Palette, FileText, BookOpen, User, CheckCircle2, Mail, Phone, MapPin, Send, CalendarClock } from "lucide-react";
+import { ArrowRight, Code2, Smartphone, Monitor, Palette, CheckCircle2, Mail, Phone, MapPin, Send, CalendarClock } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -16,8 +16,6 @@ import serviceWebsites from "@assets/yws_1783302324019.png";
 import serviceWebApps from "@/assets/service-web-apps.png";
 import serviceMobileApps from "@/assets/service-mobile-apps.png";
 import serviceLogos from "@assets/DocShieldAI_Logo_1783302928067.jpg";
-import serviceFlyers from "@/assets/service-flyers.png";
-import serviceBrochures from "@/assets/service-brochures.png";
 import aboutAnthony from "@/assets/about-anthony.png";
 import logoSrc from "@assets/Tyler_AI_Solutions_Logo.png";
 
@@ -161,20 +159,6 @@ export default function Home() {
       image: serviceLogos,
       contain: true,
     },
-    {
-      title: "Flyers",
-      description: "Eye-catching promotional materials designed for impact and clarity.",
-      icon: <FileText className="w-6 h-6" />,
-      image: serviceFlyers,
-      contain: true,
-    },
-    {
-      title: "Brochures",
-      description: "Comprehensive, beautifully laid out brochures that tell your complete story.",
-      icon: <BookOpen className="w-6 h-6" />,
-      image: serviceBrochures,
-      contain: true,
-    },
   ];
 
   return (
@@ -252,11 +236,11 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="flex flex-wrap justify-center gap-8">
             {services.map((service, index) => (
               <div 
                 key={index}
-                className="group rounded-2xl bg-card border border-border overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col"
+                className="group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)] rounded-2xl bg-card border border-border overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col"
                 data-testid={`service-card-${index}`}
               >
                 <div className={`relative h-48 overflow-hidden ${service.contain ? 'bg-background' : ''}`}>
@@ -442,8 +426,6 @@ export default function Home() {
                             <SelectItem value="webapp">Web Application</SelectItem>
                             <SelectItem value="mobileapp">Mobile Application</SelectItem>
                             <SelectItem value="logo">Logo & Branding</SelectItem>
-                            <SelectItem value="flyer">Flyer Design</SelectItem>
-                            <SelectItem value="brochure">Brochure Design</SelectItem>
                             <SelectItem value="multiple">Multiple Services</SelectItem>
                           </SelectContent>
                         </Select>
