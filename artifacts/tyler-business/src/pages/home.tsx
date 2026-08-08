@@ -17,6 +17,7 @@ import serviceWebApps from "@/assets/service-web-apps.png";
 import serviceMobileApps from "@/assets/service-mobile-apps.png";
 import serviceLogos from "@assets/DocShieldAI_Logo_1783302928067.jpg";
 import aboutAnthony from "@/assets/about-anthony.png";
+import veteranOwnedBadge from "@/assets/veteran-owned-badge.png";
 import logoSrc from "@assets/Tyler_AI_Solutions_Logo.png";
 
 const quoteSchema = z.object({
@@ -311,6 +312,20 @@ export default function Home() {
             </div>
 
             <div className="order-1 lg:order-2">
+              <div className="flex items-center gap-6 mb-8">
+                <img
+                  src={veteranOwnedBadge}
+                  alt="Veteran-Owned Business — Retired United States Air Force"
+                  className="w-28 h-28 md:w-32 md:h-32 shrink-0 object-contain"
+                />
+                <div>
+                  <h3 className="font-heading font-bold text-foreground text-xl mb-2">Proudly Veteran-Owned</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Tyler AI Business Solutions, LLC is a veteran-owned company dedicated to helping businesses leverage artificial intelligence and custom software solutions with integrity, discipline, and excellence.
+                  </p>
+                </div>
+              </div>
+
               <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
                 The Vision Behind <br/>
                 <span className="text-primary">The Craft</span>
