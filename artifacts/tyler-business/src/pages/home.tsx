@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Code2, Smartphone, Monitor, Palette, CheckCircle2, Mail, Phone, MapPin, Send, CalendarClock } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -48,6 +49,13 @@ const callSchema = z.object({
 
 export default function Home() {
   const { toast } = useToast();
+
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      document.getElementById(hash)?.scrollIntoView();
+    }
+  }, []);
 
   const quoteForm = useForm<z.infer<typeof quoteSchema>>({
     resolver: zodResolver(quoteSchema),
@@ -300,7 +308,7 @@ export default function Home() {
                 <div>
                   <h3 className="font-heading font-bold text-foreground text-2xl md:text-3xl mb-3">Proudly Veteran-Owned</h3>
                   <p className="text-muted-foreground leading-relaxed text-lg">
-                    Tyler AI Business Solutions, LLC is a veteran-owned company dedicated to helping businesses leverage artificial intelligence<br className="hidden md:block" /> and custom software solutions with integrity, discipline, and excellence.
+                    Tyler AI Business Solutions, LLC is a veteran-owned company dedicated to helping businesses leverage artificial intelligence and custom software solutions with integrity, discipline, and excellence.
                   </p>
                 </div>
               </div>
