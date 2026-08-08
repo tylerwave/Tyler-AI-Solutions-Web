@@ -289,7 +289,7 @@ export default function Home() {
         <div className="absolute right-0 bottom-0 w-96 h-96 bg-secondary/10 rounded-full blur-[100px] pointer-events-none"></div>
 
         <div className="container mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <div className="order-2 lg:order-1 relative">
               <div className="flex items-start gap-8 mb-10">
                 <img
