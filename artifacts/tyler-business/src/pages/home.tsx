@@ -291,7 +291,7 @@ export default function Home() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1 relative">
-              <div className="flex items-center gap-8 mb-10">
+              <div className="flex items-start gap-8 mb-10">
                 <img
                   src={veteranOwnedBadge}
                   alt="Veteran-Owned Business — Retired United States Air Force"
